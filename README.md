@@ -218,19 +218,19 @@ As a real tool, through the pre-commit hook and the website, the model is weaker
 
 | Part | Path | Contents | Owner |
 | --- | --- | --- | --- |
-| Phase 1 | `src/extract_lines.py` | Builds the raw extract from a CredData download | A |
-| Phase 1 | `notebooks/01_cleaning.ipynb` | Cleaning and the cleaned file | A |
-| Phase 1 | `src/features.py` | `load_data` and `build_features`, also used by the hook and the website | B |
-| Phase 1 | `notebooks/02_eda.ipynb` | Exploratory data analysis | B |
-| Phase 1 | `notebooks/03_preprocessing.ipynb` | Split by repository, log transform and scaling fitted on train | A |
-| Phase 2 | `notebooks/04_models.ipynb` | Grouped cross validation, three models, thresholds, confusion matrices, saved models and test scores | A |
-| Phase 2 | `notebooks/05_explain.ipynb` | SHAP, error analysis and comparison of errors with the baselines | A |
-| Phase 2 | `notebooks/06_baselines.ipynb` | Regex and CredSweeper baselines, the comparison table and the hook on the test lines | B |
-| Phase 2 | `models` | The hook model `gitguard_model.joblib` (about 1 MB) and its scaler `scaler_params.csv` | A |
-| Phase 2 | `src/hook.py` | The pre-commit hook | B |
-| Website | `app/app.py`, `app/requirements.txt` | The Streamlit website and its packages | A |
+| Phase 1 | `src/extract_lines.py` | Builds the raw extract from a CredData download | Aneeza |
+| Phase 1 | `notebooks/01_cleaning.ipynb` | Cleaning and the cleaned file | Aneeza |
+| Phase 1 | `src/features.py` | `load_data` and `build_features`, also used by the hook and the website | Fatima |
+| Phase 1 | `notebooks/02_eda.ipynb` | Exploratory data analysis | Fatima |
+| Phase 1 | `notebooks/03_preprocessing.ipynb` | Split by repository, log transform and scaling fitted on train | Aneeza |
+| Phase 2 | `notebooks/04_models.ipynb` | Grouped cross validation, three models, thresholds, confusion matrices, saved models and test scores | Aneeza |
+| Phase 2 | `notebooks/05_explain.ipynb` | SHAP, error analysis and comparison of errors with the baselines | Aneeza |
+| Phase 2 | `notebooks/06_baselines.ipynb` | Regex and CredSweeper baselines, the comparison table and the hook on the test lines | Fatima |
+| Phase 2 | `models` | The hook model `gitguard_model.joblib` (about 1 MB) and its scaler `scaler_params.csv` | Aneeza |
+| Phase 2 | `src/hook.py` | The pre-commit hook | Fatima |
+| Website | `app/app.py`, `app/requirements.txt` | The Streamlit website and its packages | Aneeza |
 | Both | `images` | Charts 01 to 11 from 02_eda, 12 from 06_baselines, 13 and 14 from 04_models, 15 from 05_explain, with notes in `images/NOTES.md` | Both |
-| Both | `INSIGHTS.md` | Written findings | B |
+| Both | `INSIGHTS.md` | Written findings | Fatima |
 | Both | `docs` | Architecture, security analysis, contributions, facts, decisions, progress, the cleaned data format and the Phase 2 plan | Both |
 
 The notebooks are numbered in the order they run, so 01 to 03 are Phase 1 and 04 to 06 are Phase 2. They share one folder because each one reads the files the one before it writes, with paths relative to `notebooks`.
@@ -287,5 +287,5 @@ python path/to/GITSHEILD/src/hook.py --check 'DB_PASSWORD = "Xk9pQ2vL8mN4rT7wZ1y
 
 ## Team
 
-- Person A: Aneeza Kiran, cleaning, preprocessing, models, explanation and the website
-- Person B: Fatima Kashif, features, EDA, baselines, the pre-commit hook and write up
+- Aneeza Kiran: cleaning, preprocessing, models, explanation and the website
+- Fatima Kashif: features, EDA, baselines, the pre-commit hook and write up
