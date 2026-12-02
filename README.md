@@ -130,8 +130,6 @@ The precision recall curves of XGBoost and the random forest almost overlap, and
 
 From `notebooks/05_explain.ipynb` with SHAP on all test rows. The value features dominate: `value_entropy` alone holds 29.88 percent of the total SHAP importance, and the five largest features hold 60.35 percent, four of them describing the value. More entropy, digits and length push toward a real secret, more symbols push away, and a test path pushes toward a real secret because test folders hold many real secrets in CredData.
 
-![SHAP summary of the hook model](images/15_shap_summary.png)
-
 - **False alarms on X rows look like test passwords.** They have short values (median 8 characters), have password in the variable name 64.36 percent of the time against 20.32 percent for real secrets, and are pushed over the threshold mostly by values made of lower case letters.
 - **Test paths raise false alarms but not misses.** The false alarm rate is 6.74 percent in test paths against 2.49 percent in paths without test, example, mock or doc words, while recall stays between 0.919 and 0.945 in every path group.
 - **Errors are concentrated in a few repositories.** The 219 missed secrets come from 28 of the 67 test repositories, and one repository alone holds 74 of them.
