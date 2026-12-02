@@ -175,6 +175,21 @@ The value is masked in the output. A commit of normal code goes through without 
 python src/hook.py --scan some_file.py
 ```
 
+### Demo 2: testing the hook on a real commit
+
+We installed the hook in a separate throwaway repository and tried blocking and non-blocking commits, to check it behaves as documented before relying on it.
+
+- Made a new empty folder outside this repository and ran `git init` in it, so the test would not touch GitShield's own history.
+- Installed the hook into that folder with `python C:\dev\gitShield\src\hook.py --install`, which writes `.git\hooks\pre-commit`.
+- Added a `config.py` with a hard coded value, `DB_PASSWORD = "Xk9pQ2vL8mN4rT7wZ1yB6cF3"`, staged it and ran `git commit`. The commit was blocked:
+
+  ![The hook blocking a commit with a hard coded password](images/17_hook_blocked.png)
+
+- Ran `git reset config.py` to unstage the blocked file, leaving it on disk but out of the next commit.
+- Added a `safe.py` with one line, `x = 1`, and committed it on its own. The commit went through with no warning:
+
+  ![The hook letting a commit with no secret through](images/18_hook_clean.png)
+
 ## Website
 
 `app/app.py` is a Streamlit website built on the same model and the same code as the hook, so it gives exactly the hook's scores.
